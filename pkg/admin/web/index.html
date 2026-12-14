@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Sign Firewall — Security Operations Console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="shield">ASF</span>
+      <div>
+        <h1>Agent Sign Firewall</h1>
+        <p class="subtitle">Out-of-Runtime Pre-Sign Policy Engine &amp; EIP-7702 Guard</p>
+      </div>
+    </div>
+    <div class="auth-box">
+      <input type="password" id="tokenInput" placeholder="Admin Bearer Token (sessionStorage)" autocomplete="off">
+      <button id="connectBtn" class="btn-primary">Connect</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="banner hidden"></div>
+
+    <section class="status-grid">
+      <div class="card">
+        <span class="label">Isolated Signer</span>
+        <div id="signerAddr" class="mono value">—</div>
+      </div>
+      <div class="card">
+        <span class="label">EIP-7702 EOA Health</span>
+        <div id="eip7702Badge" class="badge">UNKNOWN</div>
+      </div>
+      <div class="card">
+        <span class="label">HMAC Audit Chain</span>
+        <div id="auditBadge" class="badge">UNKNOWN</div>
+      </div>
+      <div class="card">
+        <span class="label">Emergency Kill Switch</span>
+        <div class="row">
+          <span id="killBadge" class="badge">UNKNOWN</span>
+          <button id="toggleFreezeBtn" class="btn-danger">Toggle Global Freeze</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat"><span class="stat-num allow" id="cntAllow">0</span><span>ALLOWED</span></div>
+      <div class="stat"><span class="stat-num deny" id="cntDeny">0</span><span>BLOCKED</span></div>
+      <div class="stat"><span class="stat-num esc" id="cntEsc">0</span><span>ESCALATED</span></div>
+      <div class="stat"><span class="stat-num" id="cntAudit">0</span><span>CHAINED RECORDS</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Pending Human Approvals (Anti-TOCTOU Live Re-Verification)</h2>
+        <button id="refreshBtn" class="btn-secondary">Refresh</button>
+      </div>
+      <div id="approvalsList" class="list-box">Connect with Admin Token to load queue.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Rolling 24h Multi-Agent Asset Budgets</h2>
+      <div id="budgetsList" class="budget-grid">—</div>
+    </section>
+
+    <section class="panel">
+      <h2>HMAC-SHA256 Tamper-Evident Audit Stream</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Seq</th>
+              <th>Decision</th>
+              <th>Agent</th>
+              <th>Action</th>
+              <th>Rule</th>
+              <th>Summary</th>
+              <th>HMAC Prefix</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+:root {
+  --bg: #0b0f17;
+  --panel: #131a26;
+  --border: #222e42;
+  --text: #e6edf7;
+  --muted: #8b9bb4;
+  --accent: #3b82f6;
+  --green: #10b981;
+  --red: #ef4444;
+  --amber: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.85rem; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 0.9rem; }
+.shield {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+h1 { font-size: 1.15rem; }
+.subtitle { font-size: 0.8rem; color: var(--muted); }
+
+.auth-box { display: flex; gap: 0.5rem; }
+input[type="password"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  width: 260px;
+}
+button {
+  cursor: pointer;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-secondary { background: var(--border); color: var(--text); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-approve { background: var(--green); color: #052e16; }
+
+.container { max-width: 1240px; margin: 1.5rem auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.banner { padding: 0.75rem 1rem; border-radius: 6px; background: rgba(239,68,68,0.18); border: 1px solid var(--red); color: #fecaca; }
+.hidden { display: none; }
+
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.card, .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+.label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.value { margin-top: 0.4rem; word-break: break-all; }
+.row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.45rem; gap: 0.5rem; }
+
+.badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--border);
+}
+.badge.ok { background: rgba(16,185,129,0.2); color: var(--green); }
+.badge.alert { background: rgba(239,68,68,0.22); color: var(--red); }
+.badge.warn { background: rgba(245,158,11,0.22); color: var(--amber); }
+
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; text-align: center; }
+.stat-num { display: block; font-size: 1.6rem; font-weight: 800; }
+.stat-num.allow { color: var(--green); }
+.stat-num.deny { color: var(--red); }
+.stat-num.esc { color: var(--amber); }
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+h2 { font-size: 1rem; margin-bottom: 0.6rem; }
+
+.appr-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.appr-actions { display: flex; gap: 0.5rem; }
+
+.budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+.budget-card { border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }

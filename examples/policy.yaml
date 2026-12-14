@@ -1,0 +1,92 @@
+version: "2.3"
+
+server:
+  upstream_rpc_url: "env:ASF_UPSTREAM_RPC_URL"
+  # Optional Multi-RPC Quorum Consensus (2-of-2 / 2-of-3 heterogeneous RPCs to defeat malicious/compromised upstream nodes):
+  # upstream_rpc_urls:
+  #   - "env:ASF_RPC_PRIMARY"
+  #   - "env:ASF_RPC_SECONDARY"
+  # Optional Private Orderflow / MEV-Protected Broadcast Endpoint (e.g. Flashbots Protect / BNB Puissant / 48Club):
+  # broadcast_rpc_url: "env:ASF_PRIVATE_BROADCAST_RPC"
+  rpc_listen_addr: "127.0.0.1:18545"
+  admin_listen_addr: "127.0.0.1:18546"
+  admin_token: "env:ASF_ADMIN_TOKEN"
+  private_key_env: "ASF_SIGNER_PRIVATE_KEY"
+  allow_raw_tx_relay: false
+  allow_client_nonce: false
+  approval_ttl_sec: 600
+  allowed_mcp_origins:
+    - "localhost"
+    - "127.0.0.1"
+
+allowed_chain_ids:
+  - 31337
+  - 56
+  - 8453
+
+strict_allowlist: true
+
+allowed_recipients:
+  - "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  - "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+
+allowed_contracts:
+  - address: "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    name: "TestUSDC"
+    allowed_selectors:
+      - "0xa9059cbb" # transfer(address,uint256)
+      - "0x095ea7b3" # approve(address,uint256)
+
+blacklisted_addresses:
+  - "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+
+gas:
+  max_gas_limit: 500000
+  max_fee_per_gas_gwei: 100
+  max_priority_fee_per_gas_gwei: 25
+
+eip7702:
+  block_set_code_tx: true
+  allowed_delegates: []
+
+eip712:
+  allow_eip3009: true
+  max_eip3009_ttl_sec: 3600
+  trusted_tokens:
+    - "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+  allow_siwe_only: true
+  allowed_siwe_domains:
+    - "app.example.com"
+
+simulation:
+  require_trace_simulation: true
+  allowed_delegatecall_targets: []
+
+assets:
+  - symbol: "ETH"
+    decimals: 18
+    contract: "native"
+    escalate_above: "500000000000000000"      # 0.5 ETH -> human approval
+    hard_per_tx_limit: "2000000000000000000"  # 2.0 ETH hard cap
+    agent_daily_limit: "3000000000000000000"  # 3.0 ETH / 24h per agent
+    global_daily_limit: "5000000000000000000" # 5.0 ETH / 24h shared vault
+  - symbol: "USDC"
+    decimals: 6
+    contract: "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    escalate_above: "500000000"               # 500 USDC -> human approval
+    hard_per_tx_limit: "2000000000"           # 2,000 USDC hard cap
+    agent_daily_limit: "5000000000"           # 5,000 USDC / 24h per agent
+    global_daily_limit: "10000000000"         # 10,000 USDC / 24h shared vault
+    max_approval: "1000000000"                # 1,000 USDC max ERC-20 approve
+
+agents:
+  - id: "trading-agent-1"
+    name: "Autonomous DeFi & x402 Agent"
+    token: "env:ASF_AGENT1_TOKEN"
+    max_tx_per_minute: 30
+    max_pending_approvals: 5
+  - id: "treasury-bot-2"
+    name: "Hot Wallet Settlement Bot"
+    token: "env:ASF_AGENT2_TOKEN"
+    max_tx_per_minute: 20
+    max_pending_approvals: 5

@@ -1,0 +1,12 @@
+bin/
+*.exe
+*.out
+*.test
+*.db
+.DS_Store
+coverage.txt
+tmp/
+data/
+*.keystore.json
+examples/contracts/out/
+examples/contracts/cache/
